@@ -901,14 +901,17 @@ footer {
 }
 
 .works .work-number {
-  padding-top: 5px;
-  font-size: 12px;
+  padding-top: 6px;
+  font-size: 13px;
 }
 
 .works .work-copy > strong {
-  font-size: 17px;
-  line-height: 1.5;
-  font-weight: 400;
+  font-family: "Leipzer Black", Georgia, serif;
+  font-size: 21px;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text);
 }
 
 .works .work-copy small {
@@ -984,24 +987,27 @@ footer {
 }
 
 .works .work-tradeoffs {
-  margin-top: 16px;
-  padding-left: 14px;
+  margin-top: 24px;
+  padding-left: 16px;
   border-left: 2px solid var(--line);
 }
 
 .works .work-tradeoffs-title {
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 6px;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #999;
+  text-underline-offset: 4px;
+  color: var(--text);
+  margin-bottom: 10px;
 }
 
 .works .work-tradeoffs ul {
   margin: 0;
-  padding-left: 16px;
+  padding-left: 18px;
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 .work-lightbox {
@@ -1078,7 +1084,7 @@ footer {
   }
 
   .works .work-copy > strong {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .works .work-copy ul {

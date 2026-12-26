@@ -363,7 +363,7 @@ if (typewriterText) {
 
 (() => {
 
-  const frames = document.querySelectorAll(".works .work-frame img");
+  const frames = document.querySelectorAll(".works .work-frame");
 
   if (!frames.length) {
     return;
@@ -395,9 +395,11 @@ if (typewriterText) {
     fullImg.src = "";
   }
 
-  frames.forEach(img => {
-    img.addEventListener("click", () => {
-      const figure = img.closest("figure");
+  frames.forEach(frame => {
+    frame.addEventListener("click", () => {
+      const img = frame.querySelector("img");
+      if (!img) return;
+      const figure = frame.closest("figure");
       const figCaption = figure ? figure.querySelector("figcaption") : null;
       fullImg.src = img.src;
       fullImg.alt = img.alt || "";
