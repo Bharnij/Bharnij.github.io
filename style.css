@@ -1,0 +1,851 @@
+
+/* =========================================
+   CUSTOM FONTS
+   ========================================= */
+
+@font-face {
+  font-family: "Leipzer";
+  src: url("./assets/fonts/leipzer.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Leipzer Black";
+  src: url("./assets/fonts/leipzer-6.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* =========================================
+   VARIABLES
+   ========================================= */
+
+:root {
+  --bg: #EBE3D5;
+  --text: #171717;
+  --muted: #777;
+  --line: #d8d0c3;
+
+  /* Shared container */
+  --page-width: 1100px;
+  --page-gutter: 48px;
+}
+
+
+/* =========================================
+   GLOBAL STYLES
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Leipzer", Georgia, serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #777;
+}
+
+
+/* =========================================
+   SHARED PAGE CONTAINER
+   ========================================= */
+
+.page {
+  width: min(
+    calc(100% - var(--page-gutter) * 2),
+    var(--page-width)
+  );
+  margin: 0 auto;
+}
+
+
+/* =========================================
+   HEADER / IDENTITY
+   ========================================= */
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  padding: 30px 0;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.name {
+  font-family: "Leipzer", Georgia, serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.status {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  font-family: "Leipzer", Georgia, serif;
+  font-size: 14px;
+
+  color: #555;
+}
+
+.nav-separator {
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 3px;
+  display: inline-block;
+  user-select: none;
+}
+
+
+/* =========================================
+   INTRODUCTION / HOME PAGE
+   ========================================= */
+
+.intro {
+  padding: 90px 0 58px;
+}
+
+h1.hero-name {
+  display: block;
+
+  font-family: "Leipzer Black", Georgia, serif;
+  font-size: clamp(52px, 9vw, 76px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+
+  margin: 0;
+}
+
+.typewriter-text {
+  white-space: nowrap;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.78em;
+  margin-left: 7px;
+
+  background: currentColor;
+  vertical-align: baseline;
+
+  animation: cursor-blink 0.8s steps(1, end) infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+
+/* =========================================
+   GENERAL SECTIONS
+   ========================================= */
+
+.block {
+  padding: 28px 0 58px;
+  border-top: 1px solid var(--line);
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+
+  margin-bottom: 22px;
+
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.section-title span {
+  color: #999;
+  font-weight: 400;
+}
+
+
+/* =========================================
+   ABOUT PAGE
+   ========================================= */
+
+.about {
+  width: 100%;
+  padding: 28px 0 58px;
+}
+
+/* About heading */
+
+.about .section-title {
+  display: block;
+
+  font-family: "Leipzer Black", Georgia, serif;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.3;
+  font-weight: 400;
+
+  margin-bottom: 45px;
+}
+
+/* Biography */
+
+.about > p:not(.links) {
+  max-width: 100%;
+
+  color: var(--text);
+
+  font-family: "Leipzer", Georgia, serif;
+
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.9;
+
+  margin: 0 0 28px;
+}
+
+
+/* =========================================
+   ABOUT PAGE - DIVIDER AND CONTACT
+   ========================================= */
+
+.about-divider {
+  width: 100%;
+  border-top: 1px solid var(--line);
+  margin: 38px 0 32px;
+}
+
+.about-contact {
+  padding-bottom: 10px;
+}
+
+.about-contact .section-title {
+  margin-bottom: 24px;
+}
+
+.about-contact .section-title .contact-focus-arrow {
+  display: none;
+  margin-right: 12px;
+  font-family: "Leipzer", Georgia, serif;
+  font-size: 0.78em;
+  line-height: 1;
+  vertical-align: middle;
+  color: var(--text);
+}
+
+.about-contact .section-title .contact-focus-arrow.is-blinking {
+  display: inline-block;
+  animation: contact-arrow-blink 0.75s steps(1, end) 7;
+}
+
+@keyframes contact-arrow-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.about-contact-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.about-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  font-family: "Leipzer", Georgia, serif;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.about-contact-link img {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.about-contact-link:hover {
+  opacity: 0.65;
+}
+
+
+/* =========================================
+   EDUCATION
+   ========================================= */
+
+.education {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 25px;
+
+  margin-top: 45px;
+  padding-top: 25px;
+
+  border-top: 1px solid var(--line);
+}
+
+.education > span {
+  padding-top: 2px;
+
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.education p {
+  margin: 0;
+
+  font-size: 16px;
+  line-height: 1.8;
+
+  color: var(--text);
+}
+
+.education strong {
+  color: var(--text);
+  font-weight: 400;
+}
+
+.education small {
+  color: #888;
+  font-size: 13px;
+}
+
+
+/* =========================================
+   SOCIAL LINKS
+   ========================================= */
+
+.links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+
+  font-size: 12px;
+  margin: 24px 0 0;
+}
+
+.links a,
+.email {
+  text-decoration: underline;
+  text-decoration-color: #bdbdbd;
+  text-underline-offset: 4px;
+}
+
+
+/* =========================================
+   WORK SECTION
+   ========================================= */
+
+.work-list {
+  border-top: 1px solid var(--line);
+}
+
+.work-item {
+  display: grid;
+  grid-template-columns: 34px 1fr 20px;
+  gap: 12px;
+  align-items: center;
+
+  padding: 16px 0;
+
+  border-bottom: 1px solid var(--line);
+}
+
+.work-number {
+  color: #999;
+  font-size: 10px;
+}
+
+.work-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.work-copy strong {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.work-copy small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.arrow {
+  color: #999;
+  text-align: right;
+}
+
+.work-item:hover .arrow {
+  color: var(--text);
+}
+
+.note {
+  margin-top: 16px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+
+/* =========================================
+   GLOBAL PIXEL CURSOR TRAIL
+   ========================================= */
+
+.pixel-cursor-canvas {
+  position: fixed;
+  inset: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  z-index: 9999;
+  pointer-events: none;
+}
+
+
+/* =========================================
+   CONTACT SECTION
+   ========================================= */
+
+.contact p {
+  color: #555;
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+
+.email {
+  display: inline-block;
+  font-size: 13px;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+
+  padding: 22px 0 28px;
+
+  border-top: 1px solid var(--line);
+
+  font-size: 13px;
+  color: var(--muted);
+}
+
+footer a {
+  color: #555;
+}
+
+
+/* =========================================
+   MEDIUM SCREENS
+   ========================================= */
+
+@media (max-width: 900px) {
+
+  :root {
+    --page-gutter: 36px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+
+@media (max-width: 520px) {
+
+  :root {
+    --page-gutter: 18px;
+  }
+
+  .page {
+    width: calc(100% - 36px);
+  }
+
+  .top {
+    padding: 22px 0;
+    gap: 10px;
+  }
+
+  .name {
+    font-size: 19px;
+  }
+
+  .status {
+    font-size: 10px;
+  }
+
+  nav {
+    gap: 7px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .nav-separator {
+    font-size: 10px;
+  }
+
+  .intro {
+    padding: 68px 0 48px;
+  }
+
+  h1.hero-name {
+    font-size: clamp(48px, 11vw, 62px);
+  }
+
+  .links {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .work-item {
+    grid-template-columns: 24px 1fr 14px;
+    gap: 9px;
+  }
+
+  .education {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  footer {
+    flex-wrap: wrap;
+  }
+
+  /* About page mobile adjustments */
+
+  .about {
+    padding: 25px 0 50px;
+  }
+
+  .about .section-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  .about > p:not(.links) {
+    font-size: 16px;
+    line-height: 1.85;
+    margin-bottom: 24px;
+  }
+
+  .about-divider {
+    margin: 30px 0 25px;
+  }
+
+  .about-contact-links {
+    gap: 22px;
+  }
+
+  .about-contact-link {
+    font-size: 15px;
+  }
+
+  .education {
+    margin-top: 30px;
+    padding-top: 20px;
+  }
+
+  .education > span {
+    font-size: 13px;
+  }
+
+  .education p {
+    font-size: 15px;
+  }
+
+  .education small {
+    font-size: 12px;
+  }
+}
+
+
+/* =========================================
+   TOUCHSCREEN SUPPORT
+   ========================================= */
+
+@media (hover: none), (pointer: coarse) {
+  .pixel-cursor-canvas {
+    display: none;
+  }
+}
+
+
+/* =========================================
+   RESUME PAGE - TYPOGRAPHY CONSISTENCY
+   ========================================= */
+
+.resume {
+  font-size: 14px;
+}
+
+/* Contact details */
+
+.resume > .links {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Section headings */
+
+.resume > .section-title {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+
+/* Project titles */
+
+.resume .work-copy strong {
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* Project dates and metadata */
+
+.resume .work-copy small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Project descriptions */
+
+.resume .work-copy ul {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Project numbering */
+
+.resume .work-number {
+  font-size: 11px;
+}
+
+/* Skills, experience and education labels */
+
+.resume .education > span {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Skills, experience and education details */
+
+.resume .education p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Institution locations and additional details */
+
+.resume .education small {
+  font-size: 12px;
+}
+
+
+/* =========================================
+   RESUME PAGE - MOBILE TYPOGRAPHY
+   ========================================= */
+
+@media (max-width: 520px) {
+
+  .resume > .section-title {
+    font-size: 17px;
+  }
+
+  .resume .work-copy strong {
+    font-size: 14px;
+  }
+
+  .resume .work-copy ul {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .resume .education > span {
+    font-size: 12px;
+  }
+
+  .resume .education p {
+    font-size: 14px;
+  }
+
+}
+
+
+/* =========================================
+   RESUME PAGE - CONSISTENT SPACING
+   ========================================= */
+
+/* Contact details to Projects */
+
+.resume > .links {
+  margin-top: 24px;
+  margin-bottom: 32px;
+  gap: 18px;
+}
+
+/* Consistent spacing around all section headings */
+
+.resume > .section-title {
+  margin-top: 32px !important;
+  margin-bottom: 18px;
+}
+
+/* Remove excessive spacing before section content */
+
+.resume > .education {
+  margin-top: 18px;
+  padding-top: 18px;
+}
+
+/* Consistent spacing between education, skills
+   and experience entries */
+
+.resume > .education {
+  row-gap: 20px;
+}
+
+
+/* =========================================
+   HOME PAGE BIO LAYOUT
+   ========================================= */
+
+/* More space between name and bio */
+
+.intro .hero-name {
+  margin-bottom: 50px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Keep bio in a narrower column */
+
+.intro-bio {
+  width: 100%;
+  max-width: 760px;
+}
+
+/* Bio heading */
+
+.bio-heading {
+  font-size: 17px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+/* Bio paragraph */
+
+.intro .intro-description {
+  width: 100%;
+  max-width: 600px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+/* About page link paragraph */
+
+.intro .intro-more {
+  width: 100%;
+  max-width: 600px;
+  margin-top: 24px;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* Home page footer typography */
+
+footer {
+  font-size: 13px;
+}
+
+
+/* =========================================
+   HOME PAGE - MOBILE BIO SPACING
+   ========================================= */
+
+@media (max-width: 520px) {
+
+  .intro .hero-name {
+    margin-bottom: 35px;
+    padding-bottom: 14px;
+  }
+
+  .intro-bio {
+    max-width: 100%;
+  }
+
+  .intro .intro-description,
+  .intro .intro-more {
+    max-width: 100%;
+  }
+
+}
