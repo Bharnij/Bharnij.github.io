@@ -90,11 +90,47 @@
               </li>
             </ul>
 
-            <!-- Insert PCB image(s) here later:
-            <div class="work-media">
-              <img src="assets/esp32-imu-pcb.png" alt="ESP32-Based IMU Sensor System PCB">
+            <div class="work-tradeoffs">
+              <div class="work-tradeoffs-title">Design Trade-offs</div>
+              <ul>
+                <li>
+                  <strong>Linear LDO (AZ1117-3.3) vs. Switching Buck:</strong>
+                  Chose an LDO to keep switching ripple away from the 2.4 GHz
+                  RF front-end and IMU rails, accepting higher thermal loss
+                  mitigated with 0.2mm thermal vias.
+                </li>
+                <li>
+                  <strong>Keep-Out Clearance vs. Compact Area:</strong>
+                  Reserved full copper keep-out zones around the Wi-Fi antenna
+                  and beneath the MPU6050, trading extra board area for RF
+                  integrity and lower parasitic capacitance.
+                </li>
+                <li>
+                  <strong>2-Layer Stackup vs. 4-Layer:</strong>
+                  Routed on a 2-layer board with continuous ground pours and
+                  short 4.7k&Omega; I<sup>2</sup>C pull-ups to keep prototype
+                  fabrication simple and low-cost.
+                </li>
+              </ul>
             </div>
-            -->
+
+            <div class="work-media">
+              <figure class="work-figure">
+                <div class="work-frame">
+                  <img src="assets/pcb/esp32-imu-3d.png"
+                       alt="3D KiCad render of the ESP32-WROOM-32 and MPU6050 IMU sensor PCB">
+                </div>
+                <figcaption>3D Render — ESP32-WROOM-32, MPU6050 &amp; AZ1117-3.3</figcaption>
+              </figure>
+
+              <figure class="work-figure">
+                <div class="work-frame">
+                  <img src="assets/pcb/esp32-imu-layout.png"
+                       alt="2D KiCad PCB layout showing antenna and MEMS copper keep-out zones">
+                </div>
+                <figcaption>2D Layout — Antenna &amp; MEMS Keep-Out Zones</figcaption>
+              </figure>
+            </div>
 
           </div>
 
@@ -138,11 +174,49 @@
               </li>
             </ul>
 
-            <!-- Insert PCB image(s) here later:
-            <div class="work-media">
-              <img src="assets/mixed-signal-daq-pcb.png" alt="Mixed-Signal Data Acquisition and Instrumentation Board">
+            <div class="work-tradeoffs">
+              <div class="work-tradeoffs-title">Design Trade-offs</div>
+              <ul>
+                <li>
+                  <strong>Through-Hole (DIP-28 / DIP-8) vs. SMD:</strong>
+                  Used socketable DIP packages, trimmers (RV1/RV2), and
+                  accessible test points (TP1/TP2) for rapid lab probing and
+                  rework, trading smaller footprint for serviceability.
+                </li>
+                <li>
+                  <strong>2-Layer Partitioning vs. 4-Layer Split Planes:</strong>
+                  Separated analog conditioning and digital microcontroller
+                  paths on 2 layers to balance ADC signal cleanliness with
+                  affordable prototyping.
+                </li>
+                <li>
+                  <strong>Series Schottky Diode vs. MOSFET Ideal Diode:</strong>
+                  Used a Schottky diode for simple, fail-safe reverse-polarity
+                  protection, accepting a minor forward voltage drop over
+                  extra gate-control circuitry.
+                </li>
+              </ul>
             </div>
-            -->
+
+            <div class="work-media">
+              <figure class="work-figure">
+                <div class="work-frame">
+                  <img src="assets/pcb/mixed-signal-daq-3d.png"
+                       alt="3D KiCad render of the ATmega328P and NE555P mixed-signal instrumentation PCB"
+                       loading="lazy">
+                </div>
+                <figcaption>3D Render — ATmega328P, NE555P &amp; Signal Conditioning</figcaption>
+              </figure>
+
+              <figure class="work-figure">
+                <div class="work-frame">
+                  <img src="assets/pcb/mixed-signal-daq-layout.png"
+                       alt="2D KiCad PCB layout of the mixed-signal data acquisition board"
+                       loading="lazy">
+                </div>
+                <figcaption>2D Layout — Mixed-Signal Routing &amp; Power Protection</figcaption>
+              </figure>
+            </div>
 
           </div>
 
@@ -184,11 +258,49 @@
               </li>
             </ul>
 
-            <!-- Insert PCB image(s) here later:
-            <div class="work-media">
-              <img src="assets/l298n-motor-driver-pcb.png" alt="L298N Motor Driver PCB Design">
+            <div class="work-tradeoffs">
+              <div class="work-tradeoffs-title">Design Trade-offs</div>
+              <ul>
+                <li>
+                  <strong>L298N + Discrete 1N4007 Array vs. MOSFET Driver:</strong>
+                  Chose the widely available L298N with 8 external 1N4007
+                  flyback diodes for ruggedness and quick sourcing, trading
+                  higher BJT drop and thermal dissipation for simplicity.
+                </li>
+                <li>
+                  <strong>Onboard L7805 Regulator vs. External 5V Rail:</strong>
+                  Included an L7805 with 220&micro;F bulk decoupling so logic
+                  and motors run from a single supply, accepting regulator
+                  heat at higher input voltages.
+                </li>
+                <li>
+                  <strong>Wide High-Current Traces vs. Minimum Size:</strong>
+                  Allocated generous copper widths, screw-terminal clearances,
+                  and thermal via clusters to minimize trace heating under
+                  inductive motor loads.
+                </li>
+              </ul>
             </div>
-            -->
+
+            <div class="work-media">
+              <figure class="work-figure">
+                <div class="work-frame">
+                  <img src="assets/pcb/l298n-driver-3d.png"
+                       alt="3D KiCad render of the L298N dual H-bridge motor driver PCB"
+                       loading="lazy">
+                </div>
+                <figcaption>3D Render — L298N H-Bridge, Flyback Diodes &amp; Terminals</figcaption>
+              </figure>
+
+              <figure class="work-figure">
+                <div class="work-frame">
+                  <img src="assets/pcb/l298n-driver-layout.png"
+                       alt="2D KiCad PCB layout showing wide high-current traces and thermal vias"
+                       loading="lazy">
+                </div>
+                <figcaption>2D Layout — High-Current Paths &amp; Thermal Vias</figcaption>
+              </figure>
+            </div>
 
           </div>
 

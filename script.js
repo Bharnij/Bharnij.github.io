@@ -355,3 +355,69 @@ if (typewriterText) {
   });
 
 })();
+
+
+/* =========================================
+   WORKS IMAGE LIGHTBOX
+   ========================================= */
+
+(() => {
+
+  const frames = document.querySelectorAll(".works .work-frame img");
+
+  if (!frames.length) {
+    return;
+  }
+
+  const overlay = document.createElement("div");
+  overlay.className = "work-lightbox";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.hidden = true;
+
+  const closeBtn = document.createElement("button");
+  closeBtn.className = "work-lightbox-close";
+  closeBtn.type = "button";
+  closeBtn.setAttribute("aria-label", "Close image preview");
+  closeBtn.textContent = "×";
+
+  const fullImg = document.createElement("img");
+  fullImg.alt = "";
+
+  const caption = document.createElement("div");
+  caption.className = "work-lightbox-caption";
+
+  overlay.append(closeBtn, fullImg, caption);
+  document.body.appendChild(overlay);
+
+  function closeLightbox() {
+    overlay.hidden = true;
+    fullImg.src = "";
+  }
+
+  frames.forEach(img => {
+    img.addEventListener("click", () => {
+      const figure = img.closest("figure");
+      const figCaption = figure ? figure.querySelector("figcaption") : null;
+      fullImg.src = img.src;
+      fullImg.alt = img.alt || "";
+      caption.textContent = figCaption ? figCaption.textContent : (img.alt || "");
+      overlay.hidden = false;
+    });
+  });
+
+  closeBtn.addEventListener("click", closeLightbox);
+
+  overlay.addEventListener("click", event => {
+    if (event.target === overlay) {
+      closeLightbox();
+    }
+  });
+
+  window.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !overlay.hidden) {
+      closeLightbox();
+    }
+  });
+
+})();
