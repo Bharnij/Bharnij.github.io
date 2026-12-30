@@ -697,6 +697,12 @@ footer a {
   font-weight: 400;
 }
 
+.resume .work-copy > strong a {
+  text-decoration: underline;
+  text-decoration-color: #bdbdbd;
+  text-underline-offset: 4px;
+}
+
 /* Project dates and metadata */
 
 .resume .work-copy small {
@@ -898,6 +904,7 @@ footer {
   grid-template-columns: 34px 1fr;
   align-items: start;
   padding: 24px 0;
+  scroll-margin-top: 24px;
 }
 
 .works .work-number {
